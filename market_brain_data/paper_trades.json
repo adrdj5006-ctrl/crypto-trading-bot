@@ -23,8 +23,8 @@
       "id": "ATOMUSDT-SELL-1795842008",
       "opened_at": "2026-11-28T10:00:08+05:00",
       "exit_price": null,
-      "pnl_percent": 0.0,
-      "current_price": 1.212
+      "pnl_percent": 1.5677,
+      "current_price": 1.193
     },
     {
       "symbol": "TRXUSDT",
@@ -48,8 +48,8 @@
       "id": "TRXUSDT-SELL-1795793362",
       "opened_at": "2026-11-27T20:29:22+05:00",
       "exit_price": null,
-      "pnl_percent": 0.8256,
-      "current_price": 0.3003
+      "pnl_percent": 0.6275,
+      "current_price": 0.3009
     },
     {
       "symbol": "BTCUSDT",
@@ -74,8 +74,8 @@
       "id": "BTCUSDT-SELL-1795019369",
       "opened_at": "2026-11-18T21:29:29+05:00",
       "exit_price": null,
-      "pnl_percent": 4.4646,
-      "current_price": 59989.09
+      "pnl_percent": 5.8482,
+      "current_price": 59120.3
     },
     {
       "symbol": "DOTUSDT",
@@ -99,8 +99,8 @@
       "id": "DOTUSDT-SELL-1794672034",
       "opened_at": "2026-11-14T21:00:34+05:00",
       "exit_price": null,
-      "pnl_percent": 13.7435,
-      "current_price": 0.659
+      "pnl_percent": 15.7068,
+      "current_price": 0.644
     },
     {
       "symbol": "DOGEUSDT",
@@ -125,8 +125,8 @@
       "id": "DOGEUSDT-SELL-1794672034",
       "opened_at": "2026-11-14T21:00:34+05:00",
       "exit_price": null,
-      "pnl_percent": 6.25,
-      "current_price": 0.0573
+      "pnl_percent": 7.8207,
+      "current_price": 0.05634
     }
   ],
   "closed": [
