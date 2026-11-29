@@ -22,8 +22,8 @@
       "id": "SUIUSDT-SELL-1795902329",
       "opened_at": "2026-11-29T02:45:29+05:00",
       "exit_price": null,
-      "pnl_percent": -0.0769,
-      "current_price": 0.6509
+      "pnl_percent": -0.1691,
+      "current_price": 0.6515
     },
     {
       "symbol": "ETHUSDT",
@@ -47,8 +47,8 @@
       "id": "ETHUSDT-SELL-1795902329",
       "opened_at": "2026-11-29T02:45:29+05:00",
       "exit_price": null,
-      "pnl_percent": -0.1367,
-      "current_price": 1640.97
+      "pnl_percent": -0.4479,
+      "current_price": 1646.07
     },
     {
       "symbol": "ATOMUSDT",
@@ -73,8 +73,8 @@
       "id": "ATOMUSDT-SELL-1795842008",
       "opened_at": "2026-11-28T10:00:08+05:00",
       "exit_price": null,
-      "pnl_percent": 3.3003,
-      "current_price": 1.172
+      "pnl_percent": 4.1254,
+      "current_price": 1.162
     },
     {
       "symbol": "TRXUSDT",
@@ -98,8 +98,8 @@
       "id": "TRXUSDT-SELL-1795793362",
       "opened_at": "2026-11-27T20:29:22+05:00",
       "exit_price": null,
-      "pnl_percent": 0.9908,
-      "current_price": 0.2998
+      "pnl_percent": 1.1889,
+      "current_price": 0.2992
     },
     {
       "symbol": "BTCUSDT",
@@ -124,8 +124,8 @@
       "id": "BTCUSDT-SELL-1795019369",
       "opened_at": "2026-11-18T21:29:29+05:00",
       "exit_price": null,
-      "pnl_percent": 5.6873,
-      "current_price": 59221.29
+      "pnl_percent": 5.4537,
+      "current_price": 59368.01
     },
     {
       "symbol": "DOTUSDT",
@@ -149,8 +149,8 @@
       "id": "DOTUSDT-SELL-1794672034",
       "opened_at": "2026-11-14T21:00:34+05:00",
       "exit_price": null,
-      "pnl_percent": 17.0157,
-      "current_price": 0.634
+      "pnl_percent": 16.7539,
+      "current_price": 0.636
     },
     {
       "symbol": "DOGEUSDT",
@@ -175,8 +175,8 @@
       "id": "DOGEUSDT-SELL-1794672034",
       "opened_at": "2026-11-14T21:00:34+05:00",
       "exit_price": null,
-      "pnl_percent": 7.7716,
-      "current_price": 0.05637
+      "pnl_percent": 7.608,
+      "current_price": 0.05647
     }
   ],
   "closed": [
