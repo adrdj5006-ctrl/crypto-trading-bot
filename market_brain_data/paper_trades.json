@@ -22,8 +22,8 @@
       "id": "SUIUSDT-SELL-1795902329",
       "opened_at": "2026-11-29T02:45:29+05:00",
       "exit_price": null,
-      "pnl_percent": 0.7841,
-      "current_price": 0.6453
+      "pnl_percent": -1.8758,
+      "current_price": 0.6626
     },
     {
       "symbol": "ETHUSDT",
@@ -47,8 +47,8 @@
       "id": "ETHUSDT-SELL-1795902329",
       "opened_at": "2026-11-29T02:45:29+05:00",
       "exit_price": null,
-      "pnl_percent": 0.2947,
-      "current_price": 1633.9
+      "pnl_percent": -1.8697,
+      "current_price": 1669.37
     },
     {
       "symbol": "ATOMUSDT",
@@ -73,8 +73,8 @@
       "id": "ATOMUSDT-SELL-1795842008",
       "opened_at": "2026-11-28T10:00:08+05:00",
       "exit_price": null,
-      "pnl_percent": 6.4356,
-      "current_price": 1.134
+      "pnl_percent": 3.8779,
+      "current_price": 1.165
     },
     {
       "symbol": "TRXUSDT",
@@ -98,8 +98,8 @@
       "id": "TRXUSDT-SELL-1795793362",
       "opened_at": "2026-11-27T20:29:22+05:00",
       "exit_price": null,
-      "pnl_percent": 1.5852,
-      "current_price": 0.298
+      "pnl_percent": 1.255,
+      "current_price": 0.299
     },
     {
       "symbol": "BTCUSDT",
@@ -124,8 +124,8 @@
       "id": "BTCUSDT-SELL-1795019369",
       "opened_at": "2026-11-18T21:29:29+05:00",
       "exit_price": null,
-      "pnl_percent": 5.9758,
-      "current_price": 59040.15
+      "pnl_percent": 3.7646,
+      "current_price": 60428.59
     },
     {
       "symbol": "DOTUSDT",
@@ -149,8 +149,8 @@
       "id": "DOTUSDT-SELL-1794672034",
       "opened_at": "2026-11-14T21:00:34+05:00",
       "exit_price": null,
-      "pnl_percent": 17.9319,
-      "current_price": 0.627
+      "pnl_percent": 15.9686,
+      "current_price": 0.642
     },
     {
       "symbol": "DOGEUSDT",
@@ -175,8 +175,8 @@
       "id": "DOGEUSDT-SELL-1794672034",
       "opened_at": "2026-11-14T21:00:34+05:00",
       "exit_price": null,
-      "pnl_percent": 8.3279,
-      "current_price": 0.05603
+      "pnl_percent": 4.9738,
+      "current_price": 0.05808
     }
   ],
   "closed": [
