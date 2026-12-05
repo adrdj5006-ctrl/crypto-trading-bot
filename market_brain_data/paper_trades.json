@@ -1,29 +1,54 @@
 {
   "active": [
     {
-      "symbol": "TRXUSDT",
+      "symbol": "AVAXUSDT",
       "direction": "SELL",
-      "score": 68,
-      "entry": 0.2792,
-      "stop_loss": 0.2853,
-      "take_profit": 0.267,
+      "score": 70,
+      "entry": 5.442,
+      "stop_loss": 6.233,
+      "take_profit": 3.860000000000001,
       "risk_reward": 2.0,
       "reasons": [
         "1D bearish trend",
         "4H bearish structure",
+        "4H bearish breakdown",
         "1H bearish trend",
-        "1H bearish FVG",
-        "15M bearish breakdown"
+        "1H bearish FVG"
       ],
       "status": "ACTIVE",
-      "created_at": "2026-12-04T22:18:27+05:00",
+      "created_at": "2026-12-05T05:03:57+05:00",
       "timeframe": "15M",
       "score_note": "Rule-based score; not a win probability.",
-      "id": "TRXUSDT-SELL-1796404709",
-      "opened_at": "2026-12-04T22:18:29+05:00",
+      "id": "AVAXUSDT-SELL-1796429044",
+      "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": 0.0,
-      "current_price": 0.2792
+      "pnl_percent": 0.588,
+      "current_price": 5.41
+    },
+    {
+      "symbol": "ETHUSDT",
+      "direction": "SELL",
+      "score": 70,
+      "entry": 1414.43,
+      "stop_loss": 1604.89,
+      "take_profit": 1033.51,
+      "risk_reward": 2.0,
+      "reasons": [
+        "1D bearish trend",
+        "4H bearish structure",
+        "4H bearish breakdown",
+        "1H bearish trend",
+        "1H bearish FVG"
+      ],
+      "status": "ACTIVE",
+      "created_at": "2026-12-05T05:03:53+05:00",
+      "timeframe": "15M",
+      "score_note": "Rule-based score; not a win probability.",
+      "id": "ETHUSDT-SELL-1796429044",
+      "opened_at": "2026-12-05T05:04:04+05:00",
+      "exit_price": null,
+      "pnl_percent": 0.0304,
+      "current_price": 1414.0
     },
     {
       "symbol": "BTCUSDT",
@@ -47,8 +72,8 @@
       "id": "BTCUSDT-SELL-1796372679",
       "opened_at": "2026-12-04T13:24:39+05:00",
       "exit_price": null,
-      "pnl_percent": 0.0448,
-      "current_price": 50558.23
+      "pnl_percent": 10.5006,
+      "current_price": 45269.61
     },
     {
       "symbol": "XRPUSDT",
@@ -72,8 +97,8 @@
       "id": "XRPUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 7.5055,
-      "current_price": 0.7961
+      "pnl_percent": 15.0227,
+      "current_price": 0.7314
     },
     {
       "symbol": "SOLUSDT",
@@ -97,8 +122,8 @@
       "id": "SOLUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": -0.939,
-      "current_price": 64.5
+      "pnl_percent": 10.626,
+      "current_price": 57.11
     },
     {
       "symbol": "BNBUSDT",
@@ -122,9 +147,11 @@
       "id": "BNBUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 2.6582,
-      "current_price": 493.99
-    },
+      "pnl_percent": 15.5632,
+      "current_price": 428.5
+    }
+  ],
+  "closed": [
     {
       "symbol": "DOGEUSDT",
       "direction": "SELL",
@@ -141,18 +168,45 @@
         "1H bearish FVG",
         "Strong bearish volume"
       ],
-      "status": "ACTIVE",
+      "status": "CLOSED",
       "created_at": "2026-11-14T21:00:24+05:00",
       "timeframe": "15M",
       "score_note": "Rule-based score; not a win probability.",
       "id": "DOGEUSDT-SELL-1794672034",
       "opened_at": "2026-11-14T21:00:34+05:00",
-      "exit_price": null,
-      "pnl_percent": 10.1276,
-      "current_price": 0.05493
-    }
-  ],
-  "closed": [
+      "exit_price": 0.04655,
+      "pnl_percent": 23.8384,
+      "current_price": 0.04655,
+      "result": "WIN",
+      "closed_at": "2026-12-05T05:04:05+05:00"
+    },
+    {
+      "symbol": "TRXUSDT",
+      "direction": "SELL",
+      "score": 68,
+      "entry": 0.2792,
+      "stop_loss": 0.2853,
+      "take_profit": 0.267,
+      "risk_reward": 2.0,
+      "reasons": [
+        "1D bearish trend",
+        "4H bearish structure",
+        "1H bearish trend",
+        "1H bearish FVG",
+        "15M bearish breakdown"
+      ],
+      "status": "CLOSED",
+      "created_at": "2026-12-04T22:18:27+05:00",
+      "timeframe": "15M",
+      "score_note": "Rule-based score; not a win probability.",
+      "id": "TRXUSDT-SELL-1796404709",
+      "opened_at": "2026-12-04T22:18:29+05:00",
+      "exit_price": 0.2658,
+      "pnl_percent": 4.7994,
+      "current_price": 0.2658,
+      "result": "WIN",
+      "closed_at": "2026-12-05T05:04:05+05:00"
+    },
     {
       "symbol": "DOTUSDT",
       "direction": "SELL",
