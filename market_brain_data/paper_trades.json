@@ -22,33 +22,8 @@
       "id": "LINKUSDT-SELL-1796529106",
       "opened_at": "2026-12-06T08:51:46+05:00",
       "exit_price": null,
-      "pnl_percent": 0.2815,
-      "current_price": 7.439
-    },
-    {
-      "symbol": "DOGEUSDT",
-      "direction": "SELL",
-      "score": 65,
-      "entry": 0.04561,
-      "stop_loss": 0.04710488260409438,
-      "take_profit": 0.042620234791811235,
-      "risk_reward": 2.0,
-      "reasons": [
-        "1D bearish trend",
-        "4H bearish structure",
-        "1H bearish trend",
-        "15M liquidity sweep",
-        "Strong bearish volume"
-      ],
-      "status": "ACTIVE",
-      "created_at": "2026-12-06T08:51:38+05:00",
-      "timeframe": "15M",
-      "score_note": "Rule-based score; not a win probability.",
-      "id": "DOGEUSDT-SELL-1796529106",
-      "opened_at": "2026-12-06T08:51:46+05:00",
-      "exit_price": null,
-      "pnl_percent": 0.5481,
-      "current_price": 0.04536
+      "pnl_percent": -1.2064,
+      "current_price": 7.55
     },
     {
       "symbol": "AVAXUSDT",
@@ -72,8 +47,8 @@
       "id": "AVAXUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -0.6248,
-      "current_price": 5.476
+      "pnl_percent": -3.8405,
+      "current_price": 5.651
     },
     {
       "symbol": "ETHUSDT",
@@ -97,8 +72,8 @@
       "id": "ETHUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": 1.3786,
-      "current_price": 1394.93
+      "pnl_percent": -1.4585,
+      "current_price": 1435.06
     },
     {
       "symbol": "BTCUSDT",
@@ -122,8 +97,8 @@
       "id": "BTCUSDT-SELL-1796372679",
       "opened_at": "2026-12-04T13:24:39+05:00",
       "exit_price": null,
-      "pnl_percent": 12.6327,
-      "current_price": 44191.17
+      "pnl_percent": 7.7736,
+      "current_price": 46648.91
     },
     {
       "symbol": "XRPUSDT",
@@ -147,8 +122,8 @@
       "id": "XRPUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 13.6749,
-      "current_price": 0.743
+      "pnl_percent": 9.5504,
+      "current_price": 0.7785
     },
     {
       "symbol": "SOLUSDT",
@@ -172,8 +147,8 @@
       "id": "SOLUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 7.3709,
-      "current_price": 59.19
+      "pnl_percent": 3.4585,
+      "current_price": 61.69
     },
     {
       "symbol": "BNBUSDT",
@@ -197,11 +172,38 @@
       "id": "BNBUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 13.3523,
-      "current_price": 439.72
+      "pnl_percent": 9.8014,
+      "current_price": 457.74
     }
   ],
   "closed": [
+    {
+      "symbol": "DOGEUSDT",
+      "direction": "SELL",
+      "score": 65,
+      "entry": 0.04561,
+      "stop_loss": 0.04710488260409438,
+      "take_profit": 0.042620234791811235,
+      "risk_reward": 2.0,
+      "reasons": [
+        "1D bearish trend",
+        "4H bearish structure",
+        "1H bearish trend",
+        "15M liquidity sweep",
+        "Strong bearish volume"
+      ],
+      "status": "CLOSED",
+      "created_at": "2026-12-06T08:51:38+05:00",
+      "timeframe": "15M",
+      "score_note": "Rule-based score; not a win probability.",
+      "id": "DOGEUSDT-SELL-1796529106",
+      "opened_at": "2026-12-06T08:51:46+05:00",
+      "exit_price": 0.04882,
+      "pnl_percent": -7.0379,
+      "current_price": 0.04882,
+      "result": "LOSS",
+      "closed_at": "2026-12-06T18:03:59+05:00"
+    },
     {
       "symbol": "DOGEUSDT",
       "direction": "SELL",
