@@ -22,8 +22,8 @@
       "id": "LINKUSDT-SELL-1796529106",
       "opened_at": "2026-12-06T08:51:46+05:00",
       "exit_price": null,
-      "pnl_percent": -1.2064,
-      "current_price": 7.55
+      "pnl_percent": -1.5282,
+      "current_price": 7.574
     },
     {
       "symbol": "AVAXUSDT",
@@ -47,8 +47,8 @@
       "id": "AVAXUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -3.8405,
-      "current_price": 5.651
+      "pnl_percent": -4.6307,
+      "current_price": 5.694
     },
     {
       "symbol": "ETHUSDT",
@@ -72,8 +72,8 @@
       "id": "ETHUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -1.4585,
-      "current_price": 1435.06
+      "pnl_percent": -2.1761,
+      "current_price": 1445.21
     },
     {
       "symbol": "BTCUSDT",
@@ -97,8 +97,8 @@
       "id": "BTCUSDT-SELL-1796372679",
       "opened_at": "2026-12-04T13:24:39+05:00",
       "exit_price": null,
-      "pnl_percent": 7.7736,
-      "current_price": 46648.91
+      "pnl_percent": 7.8329,
+      "current_price": 46618.95
     },
     {
       "symbol": "XRPUSDT",
@@ -122,8 +122,8 @@
       "id": "XRPUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 9.5504,
-      "current_price": 0.7785
+      "pnl_percent": 9.9222,
+      "current_price": 0.7753
     },
     {
       "symbol": "SOLUSDT",
@@ -147,8 +147,8 @@
       "id": "SOLUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 3.4585,
-      "current_price": 61.69
+      "pnl_percent": 3.3333,
+      "current_price": 61.77
     },
     {
       "symbol": "BNBUSDT",
@@ -172,8 +172,8 @@
       "id": "BNBUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 9.8014,
-      "current_price": 457.74
+      "pnl_percent": 9.1156,
+      "current_price": 461.22
     }
   ],
   "closed": [
