@@ -22,8 +22,8 @@
       "id": "LINKUSDT-SELL-1796529106",
       "opened_at": "2026-12-06T08:51:46+05:00",
       "exit_price": null,
-      "pnl_percent": 2.3056,
-      "current_price": 7.288
+      "pnl_percent": 2.0912,
+      "current_price": 7.304
     },
     {
       "symbol": "AVAXUSDT",
@@ -47,8 +47,8 @@
       "id": "AVAXUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -4.5571,
-      "current_price": 5.69
+      "pnl_percent": -4.6858,
+      "current_price": 5.697
     },
     {
       "symbol": "ETHUSDT",
@@ -72,8 +72,8 @@
       "id": "ETHUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -1.4621,
-      "current_price": 1435.11
+      "pnl_percent": -1.9711,
+      "current_price": 1442.31
     },
     {
       "symbol": "BTCUSDT",
@@ -97,8 +97,8 @@
       "id": "BTCUSDT-SELL-1796372679",
       "opened_at": "2026-12-04T13:24:39+05:00",
       "exit_price": null,
-      "pnl_percent": 6.0085,
-      "current_price": 47541.75
+      "pnl_percent": 3.9179,
+      "current_price": 48599.18
     },
     {
       "symbol": "XRPUSDT",
@@ -122,8 +122,8 @@
       "id": "XRPUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 8.1329,
-      "current_price": 0.7907
+      "pnl_percent": 7.5636,
+      "current_price": 0.7956
     },
     {
       "symbol": "SOLUSDT",
@@ -147,8 +147,8 @@
       "id": "SOLUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 6.025,
-      "current_price": 60.05
+      "pnl_percent": 5.0078,
+      "current_price": 60.7
     },
     {
       "symbol": "BNBUSDT",
@@ -172,8 +172,8 @@
       "id": "BNBUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 11.7128,
-      "current_price": 448.04
+      "pnl_percent": 11.2714,
+      "current_price": 450.28
     }
   ],
   "closed": [
