@@ -22,8 +22,8 @@
       "id": "LINKUSDT-SELL-1796529106",
       "opened_at": "2026-12-06T08:51:46+05:00",
       "exit_price": null,
-      "pnl_percent": 1.4343,
-      "current_price": 7.353
+      "pnl_percent": 5.5228,
+      "current_price": 7.048
     },
     {
       "symbol": "AVAXUSDT",
@@ -47,8 +47,8 @@
       "id": "AVAXUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -4.9798,
-      "current_price": 5.713
+      "pnl_percent": -2.4623,
+      "current_price": 5.576
     },
     {
       "symbol": "ETHUSDT",
@@ -72,8 +72,8 @@
       "id": "ETHUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -4.0695,
-      "current_price": 1471.99
+      "pnl_percent": -2.2136,
+      "current_price": 1445.74
     },
     {
       "symbol": "BTCUSDT",
@@ -97,8 +97,8 @@
       "id": "BTCUSDT-SELL-1796372679",
       "opened_at": "2026-12-04T13:24:39+05:00",
       "exit_price": null,
-      "pnl_percent": 5.764,
-      "current_price": 47665.41
+      "pnl_percent": 7.8279,
+      "current_price": 46621.49
     },
     {
       "symbol": "XRPUSDT",
@@ -122,8 +122,8 @@
       "id": "XRPUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 7.0524,
-      "current_price": 0.8
+      "pnl_percent": 9.562,
+      "current_price": 0.7784
     },
     {
       "symbol": "SOLUSDT",
@@ -147,8 +147,8 @@
       "id": "SOLUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 7.011,
-      "current_price": 59.42
+      "pnl_percent": 10.6729,
+      "current_price": 57.08
     },
     {
       "symbol": "BNBUSDT",
@@ -172,8 +172,8 @@
       "id": "BNBUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 12.3414,
-      "current_price": 444.85
+      "pnl_percent": 13.2596,
+      "current_price": 440.19
     }
   ],
   "closed": [
