@@ -22,8 +22,8 @@
       "id": "AVAXUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -0.5145,
-      "current_price": 5.47
+      "pnl_percent": -2.7196,
+      "current_price": 5.59
     },
     {
       "symbol": "ETHUSDT",
@@ -47,8 +47,8 @@
       "id": "ETHUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": 3.4848,
-      "current_price": 1365.14
+      "pnl_percent": 0.8965,
+      "current_price": 1401.75
     },
     {
       "symbol": "BTCUSDT",
@@ -72,8 +72,8 @@
       "id": "BTCUSDT-SELL-1796372679",
       "opened_at": "2026-12-04T13:24:39+05:00",
       "exit_price": null,
-      "pnl_percent": 12.7412,
-      "current_price": 44136.28
+      "pnl_percent": 11.4475,
+      "current_price": 44790.62
     },
     {
       "symbol": "XRPUSDT",
@@ -97,8 +97,8 @@
       "id": "XRPUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 14.4069,
-      "current_price": 0.7367
+      "pnl_percent": 13.3845,
+      "current_price": 0.7455
     },
     {
       "symbol": "SOLUSDT",
@@ -122,8 +122,8 @@
       "id": "SOLUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 13.7559,
-      "current_price": 55.11
+      "pnl_percent": 12.5352,
+      "current_price": 55.89
     },
     {
       "symbol": "BNBUSDT",
@@ -147,8 +147,8 @@
       "id": "BNBUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 17.0903,
-      "current_price": 420.75
+      "pnl_percent": 14.3375,
+      "current_price": 434.72
     }
   ],
   "closed": [
