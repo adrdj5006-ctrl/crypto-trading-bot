@@ -22,8 +22,8 @@
       "id": "OPUSDT-SELL-1797911220",
       "opened_at": "2026-12-22T08:47:00+05:00",
       "exit_price": null,
-      "pnl_percent": -1.8644,
-      "current_price": 0.0601
+      "pnl_percent": -1.0169,
+      "current_price": 0.0596
     },
     {
       "symbol": "ATOMUSDT",
@@ -47,8 +47,8 @@
       "id": "ATOMUSDT-SELL-1797893834",
       "opened_at": "2026-12-22T03:57:14+05:00",
       "exit_price": null,
-      "pnl_percent": -0.1107,
-      "current_price": 0.904
+      "pnl_percent": -0.443,
+      "current_price": 0.907
     },
     {
       "symbol": "AVAXUSDT",
@@ -72,8 +72,8 @@
       "id": "AVAXUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -5.0533,
-      "current_price": 5.717
+      "pnl_percent": -2.1683,
+      "current_price": 5.56
     },
     {
       "symbol": "ETHUSDT",
@@ -97,8 +97,8 @@
       "id": "ETHUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -4.4088,
-      "current_price": 1476.79
+      "pnl_percent": -3.4212,
+      "current_price": 1462.82
     },
     {
       "symbol": "BTCUSDT",
@@ -122,8 +122,8 @@
       "id": "BTCUSDT-SELL-1796372679",
       "opened_at": "2026-12-04T13:24:39+05:00",
       "exit_price": null,
-      "pnl_percent": 9.8725,
-      "current_price": 45587.31
+      "pnl_percent": 10.896,
+      "current_price": 45069.59
     },
     {
       "symbol": "XRPUSDT",
@@ -147,8 +147,8 @@
       "id": "XRPUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 13.0127,
-      "current_price": 0.7487
+      "pnl_percent": 14.3372,
+      "current_price": 0.7373
     },
     {
       "symbol": "SOLUSDT",
@@ -172,8 +172,8 @@
       "id": "SOLUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 9.4679,
-      "current_price": 57.85
+      "pnl_percent": 10.7668,
+      "current_price": 57.02
     },
     {
       "symbol": "BNBUSDT",
@@ -197,8 +197,8 @@
       "id": "BNBUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 12.3118,
-      "current_price": 445.0
+      "pnl_percent": 13.1788,
+      "current_price": 440.6
     }
   ],
   "closed": [
