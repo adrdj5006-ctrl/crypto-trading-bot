@@ -47,8 +47,8 @@
       "id": "ADAUSDT-SELL-1798405475",
       "opened_at": "2026-12-28T02:04:35+05:00",
       "exit_price": null,
-      "pnl_percent": 2.16,
-      "current_price": 0.1223
+      "pnl_percent": 2.32,
+      "current_price": 0.1221
     },
     {
       "symbol": "AVAXUSDT",
@@ -72,8 +72,8 @@
       "id": "AVAXUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -1.7457,
-      "current_price": 5.537
+      "pnl_percent": -1.7641,
+      "current_price": 5.538
     },
     {
       "symbol": "ETHUSDT",
@@ -97,8 +97,8 @@
       "id": "ETHUSDT-SELL-1796429044",
       "opened_at": "2026-12-05T05:04:04+05:00",
       "exit_price": null,
-      "pnl_percent": -8.2174,
-      "current_price": 1530.66
+      "pnl_percent": -8.923,
+      "current_price": 1540.64
     },
     {
       "symbol": "BTCUSDT",
@@ -122,8 +122,8 @@
       "id": "BTCUSDT-SELL-1796372679",
       "opened_at": "2026-12-04T13:24:39+05:00",
       "exit_price": null,
-      "pnl_percent": 5.111,
-      "current_price": 47995.7
+      "pnl_percent": 4.2538,
+      "current_price": 48429.3
     },
     {
       "symbol": "XRPUSDT",
@@ -147,8 +147,8 @@
       "id": "XRPUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 10.9097,
-      "current_price": 0.7668
+      "pnl_percent": 11.572,
+      "current_price": 0.7611
     },
     {
       "symbol": "SOLUSDT",
@@ -172,8 +172,8 @@
       "id": "SOLUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 8.4664,
-      "current_price": 58.49
+      "pnl_percent": 7.6995,
+      "current_price": 58.98
     },
     {
       "symbol": "BNBUSDT",
@@ -197,8 +197,8 @@
       "id": "BNBUSDT-SELL-1796304639",
       "opened_at": "2026-12-03T18:30:39+05:00",
       "exit_price": null,
-      "pnl_percent": 10.6172,
-      "current_price": 453.6
+      "pnl_percent": 9.7895,
+      "current_price": 457.8
     }
   ],
   "closed": [
