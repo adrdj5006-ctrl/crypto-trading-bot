@@ -12,16 +12,11 @@ import pandas as pd
 from flask import Flask, jsonify, render_template
 
 # ==========================================================
-# MARKET BRAIN AI
-# Multi-timeframe market scanner + paper trade tracker
-# Timeframes: 1D / 4H / 1H / 15M
+# MARKET BRAIN AI (v2 Strategy Port)
+# Coins: BTCUSDT (Bitcoin) + ETHUSDT (Ethereum)
+# Strategy: 20-candle High/Low + Body break & next-candle
+# confirmation with counter-trend block + 1H EMA context.
 # Paper trading only. No real orders are placed.
-#
-# GitHub Actions:
-#   Set RUN_ONCE=1 to scan once, export dashboard.json, and exit.
-#
-# Local/persistent server:
-#   Leave RUN_ONCE unset to run Flask + background scanner.
 # ==========================================================
 
 app = Flask(__name__)
@@ -33,23 +28,27 @@ PORT = int(os.environ.get("PORT", "5000"))
 
 SCAN_SECONDS = int(os.environ.get("SCAN_SECONDS", "60"))
 CANDLE_LIMIT = 250
-MAX_NEW_TRADES_PER_SCAN = 3
-MAX_OPEN_TRADES = 8
+MAX_NEW_TRADES_PER_SCAN = 2
+MAX_OPEN_TRADES = 2
 
-MIN_SCORE = 65
+LOOKBACK = 20
+SL_SWING_LOOKBACK = 20
+SL_ATR_MULT = 0.50
+ATR_PERIOD = 14
+HTF_FAST_EMA = 20
+HTF_SLOW_EMA = 50
 MIN_RR = 2.0
+MAX_HOLD_BARS = 288
 
 BINANCE_BASE = os.environ.get(
     "BINANCE_BASE",
     "https://data-api.binance.vision"
 ).rstrip("/")
 
+# BTC (Bitcoin) and ETH (Ethereum; Binance has no lithium spot pair).
 SYMBOLS = [
-    "BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT",
-    "XRPUSDT", "ADAUSDT", "DOGEUSDT", "AVAXUSDT",
-    "DOTUSDT", "LINKUSDT", "NEARUSDT", "SUIUSDT",
-    "OPUSDT", "ARBUSDT", "INJUSDT", "APTUSDT",
-    "LTCUSDT", "TRXUSDT", "UNIUSDT", "ATOMUSDT"
+    "BTCUSDT",
+    "ETHUSDT",
 ]
 
 TIMEFRAMES = ["1d", "4h", "1h", "15m"]
@@ -60,8 +59,6 @@ os.makedirs(DATA_DIR, exist_ok=True)
 
 STATE_FILE = os.path.join(DATA_DIR, "bot_state.json")
 TRADES_FILE = os.path.join(DATA_DIR, "paper_trades.json")
-
-# dashboard.json is written to the repository root for GitHub Pages.
 DASHBOARD_FILE = os.environ.get("DASHBOARD_FILE", "dashboard.json")
 
 logging.basicConfig(
@@ -72,7 +69,7 @@ logger = logging.getLogger("market_brain")
 
 session = requests.Session()
 session.headers.update({
-    "User-Agent": "MARKET-BRAIN-AI/3.1"
+    "User-Agent": "MARKET-BRAIN-AI/3.2-v2"
 })
 
 # ---------------- GLOBAL STATE ----------------
@@ -106,10 +103,6 @@ def now_pkt():
     return datetime.now(PKT).isoformat(timespec="seconds")
 
 
-def utc_string():
-    return now_utc().isoformat(timespec="seconds")
-
-
 # ---------------- PERSISTENT DATA ----------------
 
 def load_json(path, default):
@@ -122,19 +115,15 @@ def load_json(path, default):
 
 def save_json(path, data):
     temporary = path + ".tmp"
-
     try:
         with open(temporary, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
-
         os.replace(temporary, path)
-
     except OSError:
         logger.exception("Could not save %s", path)
 
 
 def load_saved_data():
-    """Load the files used by this version without deleting other saved files."""
     global state, trades
 
     saved_state = load_json(STATE_FILE, {})
@@ -146,11 +135,9 @@ def load_saved_data():
     if isinstance(saved_trades, dict):
         active = saved_trades.get("active", [])
         closed = saved_trades.get("closed", [])
-
         trades["active"] = active if isinstance(active, list) else []
         trades["closed"] = closed if isinstance(closed, list) else []
 
-    # Ensure expected fields exist even if an older state file is incomplete.
     state.setdefault("app", APP_NAME)
     state.setdefault("status", "STARTING")
     state.setdefault("last_scan", None)
@@ -190,14 +177,8 @@ def performance_summary():
         closed = list(trades["closed"])
         active = list(trades["active"])
 
-    wins = sum(
-        1 for trade in closed
-        if trade.get("result") == "WIN"
-    )
-    losses = sum(
-        1 for trade in closed
-        if trade.get("result") == "LOSS"
-    )
+    wins = sum(1 for t in closed if t.get("result") == "WIN")
+    losses = sum(1 for t in closed if t.get("result") == "LOSS")
     total = wins + losses
 
     return {
@@ -207,14 +188,13 @@ def performance_summary():
         "active_trades": len(active),
         "win_rate": round(wins / total * 100, 2) if total else 0.0,
         "total_pnl_percent": round(
-            sum(float(trade.get("pnl_percent") or 0) for trade in closed),
+            sum(float(t.get("pnl_percent") or 0) for t in closed),
             4
         )
     }
 
 
 def save_dashboard_json():
-    """Export data in the exact shape expected by the static dashboard."""
     with lock:
         payload = {
             "app": APP_NAME,
@@ -232,16 +212,9 @@ def save_dashboard_json():
 
     path = os.path.abspath(DASHBOARD_FILE)
     temporary = path + ".tmp"
-
     try:
         with open(temporary, "w", encoding="utf-8") as f:
-            json.dump(
-                payload,
-                f,
-                indent=2,
-                ensure_ascii=False,
-                allow_nan=False
-            )
+            json.dump(payload, f, indent=2, ensure_ascii=False, allow_nan=False)
         os.replace(temporary, path)
         logger.info("Dashboard JSON updated: %s", path)
     except (OSError, TypeError, ValueError):
@@ -252,427 +225,222 @@ def save_dashboard_json():
 # ---------------- BINANCE MARKET DATA ----------------
 
 def get_candles(symbol, interval, limit=CANDLE_LIMIT):
-    url = BINANCE_BASE + "/api/v3/klines"
+    for base in (BINANCE_BASE, "https://api.binance.com"):
+        try:
+            response = session.get(
+                base.rstrip("/") + "/api/v3/klines",
+                params={"symbol": symbol, "interval": interval, "limit": limit},
+                timeout=15
+            )
+            response.raise_for_status()
+            rows = response.json()
+            if not rows:
+                continue
 
-    response = session.get(
-        url,
-        params={
-            "symbol": symbol,
-            "interval": interval,
-            "limit": limit
-        },
-        timeout=15
-    )
-    response.raise_for_status()
-    rows = response.json()
+            columns = [
+                "open_time", "open", "high", "low", "close",
+                "volume", "close_time", "quote_volume",
+                "trades", "taker_buy_base", "taker_buy_quote",
+                "ignore"
+            ]
+            df = pd.DataFrame(rows, columns=columns)
+            for col in (
+                "open", "high", "low", "close",
+                "volume", "quote_volume",
+                "taker_buy_base", "taker_buy_quote"
+            ):
+                df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    if not rows:
-        raise ValueError("No candles returned")
+            df["open_time"] = pd.to_datetime(df["open_time"], unit="ms", utc=True)
+            df["close_time"] = pd.to_datetime(df["close_time"], unit="ms", utc=True)
+            df = df[df["close_time"] <= pd.Timestamp.now(tz="UTC")]
+            return df.dropna().reset_index(drop=True)
+        except Exception:
+            continue
 
-    columns = [
-        "open_time", "open", "high", "low", "close",
-        "volume", "close_time", "quote_volume",
-        "trades", "taker_buy_base", "taker_buy_quote",
-        "ignore"
-    ]
-
-    df = pd.DataFrame(rows, columns=columns)
-
-    numeric_columns = [
-        "open", "high", "low", "close",
-        "volume", "quote_volume",
-        "taker_buy_base", "taker_buy_quote"
-    ]
-
-    for column in numeric_columns:
-        df[column] = pd.to_numeric(df[column], errors="coerce")
-
-    df["open_time"] = pd.to_datetime(
-        df["open_time"], unit="ms", utc=True
-    )
-    df["close_time"] = pd.to_datetime(
-        df["close_time"], unit="ms", utc=True
-    )
-
-    # Never use a candle that is still forming.
-    df = df[df["close_time"] <= pd.Timestamp.now(tz="UTC")]
-
-    return df.dropna().reset_index(drop=True)
+    raise ValueError(f"No candles returned for {symbol} {interval}")
 
 
-# ---------------- INDICATORS ----------------
+# ---------------- v2 STRATEGY ENGINE ----------------
 
-def add_indicators(df):
-    df = df.copy()
+def calc_atr(df, period=ATR_PERIOD):
+    prev = df["close"].shift(1)
+    tr = pd.concat(
+        [(df["high"] - df["low"]), (df["high"] - prev).abs(), (df["low"] - prev).abs()],
+        axis=1
+    ).max(axis=1)
+    return tr.rolling(period, min_periods=period).mean()
 
-    close = df["close"]
-    high = df["high"]
-    low = df["low"]
 
-    df["ema20"] = close.ewm(span=20, adjust=False).mean()
-    df["ema50"] = close.ewm(span=50, adjust=False).mean()
-    df["ema200"] = close.ewm(span=200, adjust=False).mean()
-
-    delta = close.diff()
-    gain = delta.clip(lower=0)
-    loss = -delta.clip(upper=0)
-
-    avg_gain = gain.ewm(
-        alpha=1 / 14, min_periods=14, adjust=False
-    ).mean()
-    avg_loss = loss.ewm(
-        alpha=1 / 14, min_periods=14, adjust=False
-    ).mean()
-
-    rs = avg_gain / avg_loss.replace(0, np.nan)
-    df["rsi"] = 100 - (100 / (1 + rs))
-    df["rsi"] = df["rsi"].fillna(50)
-
-    previous_close = close.shift(1)
-    true_range = pd.concat([
-        high - low,
-        (high - previous_close).abs(),
-        (low - previous_close).abs()
-    ], axis=1).max(axis=1)
-
-    df["atr"] = true_range.ewm(
-        alpha=1 / 14, min_periods=14, adjust=False
-    ).mean()
-
-    df["volume_avg"] = df["volume"].rolling(
-        20, min_periods=5
-    ).mean()
-
-    df["volume_ratio"] = (
-        df["volume"] /
-        df["volume_avg"].replace(0, np.nan)
-    ).replace([np.inf, -np.inf], np.nan).fillna(1.0)
-
-    candle_range = (high - low).replace(0, np.nan)
-    df["body"] = close - df["open"]
-    df["body_ratio"] = (
-        df["body"].abs() / candle_range
-    ).fillna(0)
-
-    df["upper_wick"] = (
-        high - pd.concat([df["open"], close], axis=1).max(axis=1)
-    )
-    df["lower_wick"] = (
-        pd.concat([df["open"], close], axis=1).min(axis=1) - low
+def prepare_v2_signals(d5, d1h):
+    h1 = d1h.sort_values("close_time").copy()
+    h1["ema_fast"] = h1["close"].ewm(span=HTF_FAST_EMA, adjust=False).mean()
+    h1["ema_slow"] = h1["close"].ewm(span=HTF_SLOW_EMA, adjust=False).mean()
+    h1["htf_dir"] = np.where(
+        h1["ema_fast"] > h1["ema_slow"],
+        "BUY",
+        np.where(h1["ema_fast"] < h1["ema_slow"], "SELL", None)
     )
 
+    m5 = d5.sort_values("close_time").reset_index(drop=True)
+    df = pd.merge_asof(m5, h1[["close_time", "htf_dir"]], on="close_time", direction="backward")
+    df["atr"] = calc_atr(df).fillna(0.0)
+    df["body_top"] = np.maximum(df["open"], df["close"])
+    df["body_bot"] = np.minimum(df["open"], df["close"])
+
+    sig_list = ["NONE"] * len(df)
+    setup_list = ["NONE"] * len(df)
+    active_break_dir = None
+
+    for i in range(max(LOOKBACK, ATR_PERIOD) + 2, len(df)):
+        prev = df.iloc[i - LOOKBACK:i]
+        res_level = float(prev.high.max())
+        sup_level = float(prev.low.min())
+        body_res_level = float(prev.body_top.max())
+        body_sup_level = float(prev.body_bot.min())
+
+        prev_row = df.iloc[i - 1]
+        c_prev = float(prev_row.close)
+        body_top_prev = float(prev_row.body_top)
+        body_bot_prev = float(prev_row.body_bot)
+
+        h = float(df.high.iloc[i])
+        l = float(df.low.iloc[i])
+        c = float(df.close.iloc[i])
+        body_top_curr = float(df.body_top.iloc[i])
+        body_bot_curr = float(df.body_bot.iloc[i])
+
+        buy_sweep = (l < sup_level) and (c > sup_level)
+        sell_sweep = (h > res_level) and (c < res_level)
+
+        prev_broke_res = (c_prev > res_level) and (body_top_prev > body_res_level)
+        prev_broke_sup = (c_prev < sup_level) and (body_bot_prev < body_sup_level)
+        curr_holds_res = (c > res_level) and (body_top_curr > body_res_level)
+        curr_holds_sup = (c < sup_level) and (body_bot_curr < body_sup_level)
+
+        if prev_broke_res and curr_holds_res:
+            active_break_dir = "BUY"
+            sig_list[i] = "BUY"
+            setup_list[i] = "SR_BODY_BREAK_BUY"
+            continue
+
+        if prev_broke_sup and curr_holds_sup:
+            active_break_dir = "SELL"
+            sig_list[i] = "SELL"
+            setup_list[i] = "SR_BODY_BREAK_SELL"
+            continue
+
+        if active_break_dir == "BUY" and (c < sup_level) and (body_bot_curr < body_sup_level):
+            active_break_dir = None
+        elif active_break_dir == "SELL" and (c > res_level) and (body_top_curr > body_res_level):
+            active_break_dir = None
+
+        trend = df.htf_dir.iloc[i]
+        candidate = None
+        if buy_sweep and trend == "BUY":
+            candidate = "BUY"
+        elif sell_sweep and trend == "SELL":
+            candidate = "SELL"
+
+        if candidate and active_break_dir and candidate != active_break_dir:
+            sig_list[i] = "NONE"
+            setup_list[i] = f"BLOCKED_AGAINST_{active_break_dir}"
+        elif candidate:
+            sig_list[i] = candidate
+            setup_list[i] = "SWEEP"
+
+    df["signal"] = sig_list
+    df["setup_type"] = setup_list
     return df
 
 
-# ---------------- MARKET STRUCTURE ----------------
-
-def analyze_timeframe(df):
-    if df.empty:
-        raise ValueError("No closed candles available")
-
-    df = add_indicators(df)
-
-    if len(df) < 205:
-        return {
-            "bias": "UNKNOWN",
-            "reason": "Not enough candles",
-            "price": float(df["close"].iloc[-1]),
-            "ema20": None,
-            "ema50": None,
-            "ema200": None,
-            "rsi": None,
-            "atr": None,
-            "volume_ratio": None,
-            "support": None,
-            "resistance": None,
-            "bullish_bos": False,
-            "bearish_bos": False,
-            "sweep_low": False,
-            "sweep_high": False,
-            "bullish_fvg": False,
-            "bearish_fvg": False,
-            "body_ratio": None,
-            "bullish_candle": False,
-            "bearish_candle": False,
-            "previous_close": None
-        }
-
-    last = df.iloc[-1]
-    previous = df.iloc[-2]
-
-    bullish = (
-        last["close"] > last["ema50"]
-        and last["ema20"] > last["ema50"]
-        and last["ema50"] > last["ema200"]
-    )
-    bearish = (
-        last["close"] < last["ema50"]
-        and last["ema20"] < last["ema50"]
-        and last["ema50"] < last["ema200"]
-    )
-
-    if bullish:
-        bias = "BULLISH"
-    elif bearish:
-        bias = "BEARISH"
+def build_v2_levels(df, sig, entry, atr):
+    recent = df.iloc[max(0, len(df) - SL_SWING_LOOKBACK):]
+    buffer = max(atr * SL_ATR_MULT, entry * 0.00005)
+    if sig == "BUY":
+        sl = float(recent["low"].min()) - buffer
+        risk_abs = entry - sl
+        tp = entry + MIN_RR * risk_abs
     else:
-        bias = "NEUTRAL"
+        sl = float(recent["high"].max()) + buffer
+        risk_abs = sl - entry
+        tp = entry - MIN_RR * risk_abs
+    return sl, tp, risk_abs
 
-    recent = df.iloc[-21:-1]
-    resistance = float(recent["high"].max())
-    support = float(recent["low"].min())
 
-    liquidity_sweep_low = (
-        last["low"] < recent["low"].min()
-        and last["close"] > recent["low"].min()
-    )
-    liquidity_sweep_high = (
-        last["high"] > recent["high"].max()
-        and last["close"] < recent["high"].max()
-    )
-
-    bullish_bos = last["close"] > resistance
-    bearish_bos = last["close"] < support
-
-    candle3 = df.iloc[-3]
-    bullish_fvg = last["low"] > candle3["high"]
-    bearish_fvg = last["high"] < candle3["low"]
-
-    def safe_float(value):
-        return float(value) if pd.notna(value) and np.isfinite(value) else None
-
+def summarize_tf(df):
+    last = df.iloc[-1]
+    ema20 = float(df["close"].ewm(span=20, adjust=False).mean().iloc[-1])
+    ema50 = float(df["close"].ewm(span=50, adjust=False).mean().iloc[-1])
+    bias = "BULLISH" if ema20 > ema50 else "BEARISH" if ema20 < ema50 else "NEUTRAL"
+    recent = df.iloc[-LOOKBACK:]
     return {
         "bias": bias,
-        "price": safe_float(last["close"]),
-        "ema20": safe_float(last["ema20"]),
-        "ema50": safe_float(last["ema50"]),
-        "ema200": safe_float(last["ema200"]),
-        "rsi": safe_float(last["rsi"]),
-        "atr": safe_float(last["atr"]),
-        "volume_ratio": safe_float(last["volume_ratio"]),
-        "support": support,
-        "resistance": resistance,
-        "bullish_bos": bool(bullish_bos),
-        "bearish_bos": bool(bearish_bos),
-        "sweep_low": bool(liquidity_sweep_low),
-        "sweep_high": bool(liquidity_sweep_high),
-        "bullish_fvg": bool(bullish_fvg),
-        "bearish_fvg": bool(bearish_fvg),
-        "body_ratio": safe_float(last["body_ratio"]),
-        "bullish_candle": bool(last["close"] > last["open"]),
-        "bearish_candle": bool(last["close"] < last["open"]),
-        "previous_close": safe_float(previous["close"]),
-        "reason": bias
-    }
-
-
-# ---------------- SIGNAL SCORING ----------------
-
-def build_signal(symbol, analyses):
-    daily = analyses["1d"]
-    four_hour = analyses["4h"]
-    hourly = analyses["1h"]
-    fifteen = analyses["15m"]
-
-    # Do not make signals from incomplete timeframe analyses.
-    if any(a.get("bias") == "UNKNOWN" for a in analyses.values()):
-        return None
-
-    price = fifteen["price"]
-    buy_score = 0
-    sell_score = 0
-    buy_reasons = []
-    sell_reasons = []
-
-    if daily["bias"] == "BULLISH":
-        buy_score += 20
-        buy_reasons.append("1D bullish trend")
-    elif daily["bias"] == "BEARISH":
-        sell_score += 20
-        sell_reasons.append("1D bearish trend")
-
-    if four_hour["bias"] == "BULLISH":
-        buy_score += 15
-        buy_reasons.append("4H bullish structure")
-    elif four_hour["bias"] == "BEARISH":
-        sell_score += 15
-        sell_reasons.append("4H bearish structure")
-
-    if four_hour["bullish_bos"]:
-        buy_score += 12
-        buy_reasons.append("4H bullish breakout")
-    if four_hour["bearish_bos"]:
-        sell_score += 12
-        sell_reasons.append("4H bearish breakdown")
-
-    if four_hour["sweep_low"]:
-        buy_score += 10
-        buy_reasons.append("4H sell-side liquidity sweep")
-    if four_hour["sweep_high"]:
-        sell_score += 10
-        sell_reasons.append("4H buy-side liquidity sweep")
-
-    if hourly["bias"] == "BULLISH":
-        buy_score += 12
-        buy_reasons.append("1H bullish trend")
-    elif hourly["bias"] == "BEARISH":
-        sell_score += 12
-        sell_reasons.append("1H bearish trend")
-
-    if hourly["bullish_fvg"]:
-        buy_score += 6
-        buy_reasons.append("1H bullish FVG")
-    if hourly["bearish_fvg"]:
-        sell_score += 6
-        sell_reasons.append("1H bearish FVG")
-
-    if fifteen["bullish_candle"]:
-        buy_score += 5
-    if fifteen["bearish_candle"]:
-        sell_score += 5
-
-    if fifteen["bullish_bos"]:
-        buy_score += 10
-        buy_reasons.append("15M bullish breakout")
-    if fifteen["bearish_bos"]:
-        sell_score += 10
-        sell_reasons.append("15M bearish breakdown")
-
-    if fifteen["sweep_low"]:
-        buy_score += 8
-        buy_reasons.append("15M liquidity sweep")
-    if fifteen["sweep_high"]:
-        sell_score += 8
-        sell_reasons.append("15M liquidity sweep")
-
-    if (fifteen.get("volume_ratio") or 0) >= 1.5:
-        if fifteen["bullish_candle"]:
-            buy_score += 5
-            buy_reasons.append("Strong bullish volume")
-        elif fifteen["bearish_candle"]:
-            sell_score += 5
-            sell_reasons.append("Strong bearish volume")
-
-    buy_score = min(100, buy_score)
-    sell_score = min(100, sell_score)
-
-    if buy_score >= sell_score:
-        direction = "BUY"
-        score = buy_score
-        reasons = buy_reasons
-        atr = hourly.get("atr")
-        support = hourly.get("support")
-    else:
-        direction = "SELL"
-        score = sell_score
-        reasons = sell_reasons
-        atr = hourly.get("atr")
-        support = hourly.get("resistance")
-
-    if score < MIN_SCORE:
-        return None
-
-    if abs(buy_score - sell_score) < 10:
-        return None
-
-    if direction == "BUY":
-        if hourly["bias"] != "BULLISH":
-            return None
-        if fifteen["bias"] not in ("BULLISH", "NEUTRAL"):
-            return None
-        if daily["bias"] == "BEARISH":
-            return None
-    else:
-        if hourly["bias"] != "BEARISH":
-            return None
-        if fifteen["bias"] not in ("BEARISH", "NEUTRAL"):
-            return None
-        if daily["bias"] == "BULLISH":
-            return None
-
-    if atr is None or not np.isfinite(atr) or atr <= 0:
-        return None
-    if price is None or not np.isfinite(price) or price <= 0 or support is None:
-        return None
-
-    if direction == "BUY":
-        entry = price
-        stop = min(support, entry - 1.2 * atr)
-        if stop >= entry:
-            stop = entry - 1.2 * atr
-        risk = entry - stop
-        target = entry + max(MIN_RR * risk, 2.0 * atr)
-    else:
-        entry = price
-        stop = max(support, entry + 1.2 * atr)
-        if stop <= entry:
-            stop = entry + 1.2 * atr
-        risk = stop - entry
-        target = entry - max(MIN_RR * risk, 2.0 * atr)
-
-    if risk <= 0 or target <= 0:
-        return None
-
-    rr = abs(target - entry) / risk
-    if rr < MIN_RR:
-        return None
-
-    return {
-        "symbol": symbol,
-        "direction": direction,
-        "score": int(score),
-        "entry": float(entry),
-        "stop_loss": float(stop),
-        "take_profit": float(target),
-        "risk_reward": round(float(rr), 2),
-        "reasons": reasons,
-        "status": "SIGNAL",
-        "created_at": now_pkt(),
-        "timeframe": "15M",
-        "score_note": "Rule-based score; not a win probability."
+        "price": float(last["close"]),
+        "ema20": ema20,
+        "ema50": ema50,
+        "support": float(recent["low"].min()),
+        "resistance": float(recent["high"].max()),
+        "close_time": str(last["close_time"])
     }
 
 
 # ---------------- PAPER TRADE TRACKER ----------------
 
-def trade_exists(signal):
+def has_active_trade_for_symbol(symbol):
     with lock:
         return any(
-            trade.get("symbol") == signal["symbol"]
-            and trade.get("direction") == signal["direction"]
-            and trade.get("status") == "ACTIVE"
-            for trade in trades["active"]
+            t.get("symbol") == symbol and t.get("status") == "ACTIVE"
+            for t in trades["active"]
         )
 
 
 def create_paper_trade(signal):
     with lock:
-        if trade_exists(signal):
+        if has_active_trade_for_symbol(signal["symbol"]):
             return False
-
         if len(trades["active"]) >= MAX_OPEN_TRADES:
             return False
 
         trade = dict(signal)
-        trade["id"] = (
-            signal["symbol"] + "-"
-            + signal["direction"] + "-"
-            + str(int(time.time()))
-        )
+        trade["id"] = f"{signal['symbol']}-{signal['direction']}-{int(time.time())}"
         trade["status"] = "ACTIVE"
         trade["opened_at"] = now_pkt()
         trade["exit_price"] = None
         trade["pnl_percent"] = None
         trade["current_price"] = trade["entry"]
-
         trades["active"].insert(0, trade)
 
     add_log(
-        f"NEW PAPER TRADE: {trade['symbol']} {trade['direction']} "
-        f"Score {trade['score']}"
+        f"NEW v2 PAPER TRADE: {trade['symbol']} {trade['direction']} "
+        f"({trade.get('setup_type')})"
     )
     save_all()
     return True
+
+
+def close_trade(trade_id, exit_price, outcome):
+    with lock:
+        trade = next((item for item in trades["active"] if item.get("id") == trade_id), None)
+        if trade is None:
+            return
+
+        trades["active"].remove(trade)
+        entry = float(trade["entry"])
+        pnl = (exit_price - entry) / entry * 100 if trade["direction"] == "BUY" else (entry - exit_price) / entry * 100
+
+        trade["exit_price"] = float(exit_price)
+        trade["current_price"] = float(exit_price)
+        trade["pnl_percent"] = round(pnl, 4)
+        trade["result"] = outcome
+        trade["status"] = "CLOSED"
+        trade["closed_at"] = now_pkt()
+
+        trades["closed"].insert(0, trade)
+        trades["closed"] = trades["closed"][:1000]
+
+    add_log(f"TRADE CLOSED: {trade['symbol']} {outcome} PnL {trade['pnl_percent']}%")
+    save_all()
 
 
 def update_paper_trades():
@@ -681,7 +449,6 @@ def update_paper_trades():
 
     for trade in active_snapshot:
         symbol = trade["symbol"]
-
         try:
             response = session.get(
                 BINANCE_BASE + "/api/v3/ticker/price",
@@ -691,11 +458,7 @@ def update_paper_trades():
             response.raise_for_status()
             price = float(response.json()["price"])
         except Exception as exc:
-            logger.warning(
-                "Price update failed for %s: %s",
-                symbol,
-                exc
-            )
+            logger.warning("Price update failed for %s: %s", symbol, exc)
             continue
 
         direction = trade["direction"]
@@ -717,6 +480,14 @@ def update_paper_trades():
                 outcome = "WIN"
             pnl = (entry - price) / entry * 100
 
+        opened_ts = pd.to_datetime(trade.get("opened_at"), errors="coerce")
+        if pd.notna(opened_ts):
+            if opened_ts.tzinfo is None:
+                opened_ts = opened_ts.tz_localize(PKT)
+            bars = int((datetime.now(PKT) - opened_ts).total_seconds() // 300)
+            if outcome is None and bars >= MAX_HOLD_BARS:
+                outcome = "WIN" if pnl > 0 else "LOSS"
+
         with lock:
             for current in trades["active"]:
                 if current.get("id") == trade.get("id"):
@@ -730,60 +501,56 @@ def update_paper_trades():
     save_all()
 
 
-def close_trade(trade_id, exit_price, outcome):
-    with lock:
-        trade = next(
-            (
-                item for item in trades["active"]
-                if item.get("id") == trade_id
-            ),
-            None
-        )
-
-        if trade is None:
-            return
-
-        trades["active"].remove(trade)
-        entry = float(trade["entry"])
-
-        if trade["direction"] == "BUY":
-            pnl = (exit_price - entry) / entry * 100
-        else:
-            pnl = (entry - exit_price) / entry * 100
-
-        trade["exit_price"] = float(exit_price)
-        trade["current_price"] = float(exit_price)
-        trade["pnl_percent"] = round(pnl, 4)
-        trade["result"] = outcome
-        trade["status"] = "CLOSED"
-        trade["closed_at"] = now_pkt()
-
-        trades["closed"].insert(0, trade)
-        trades["closed"] = trades["closed"][:1000]
-
-    add_log(
-        f"TRADE CLOSED: {trade['symbol']} "
-        f"{outcome} PnL {trade['pnl_percent']}%"
-    )
-    save_all()
-
-
 # ---------------- MARKET SCANNER ----------------
 
 def scan_symbol(symbol):
-    analyses = {}
+    d5 = get_candles(symbol, "5m", CANDLE_LIMIT)
+    d1h = get_candles(symbol, "1h", 180)
+    d15 = get_candles(symbol, "15m", 100)
+    d4h = get_candles(symbol, "4h", 100)
+    d1d = get_candles(symbol, "1d", 100)
 
-    for timeframe in TIMEFRAMES:
-        candles = get_candles(symbol, timeframe)
-        analyses[timeframe] = analyze_timeframe(candles)
+    df = prepare_v2_signals(d5, d1h)
+    last = df.iloc[-1]
+    price = float(last["close"])
+    sig = str(last["signal"])
+    setup_type = str(last["setup_type"])
 
-    signal = build_signal(symbol, analyses)
+    signal = None
+    if sig in ("BUY", "SELL"):
+        atr = float(last["atr"]) if np.isfinite(last["atr"]) else 0.0
+        sl, tp, risk = build_v2_levels(df, sig, price, atr)
+        if risk > 0 and np.isfinite(risk):
+            score = 85 if "SR_BODY_BREAK" in setup_type else 72
+            signal = {
+                "symbol": symbol,
+                "direction": sig,
+                "score": score,
+                "entry": price,
+                "stop_loss": round(sl, 4),
+                "take_profit": round(tp, 4),
+                "risk_reward": MIN_RR,
+                "setup_type": setup_type,
+                "reasons": [setup_type, f"1H EMA: {last['htf_dir'] or 'NONE'}"],
+                "status": "SIGNAL",
+                "created_at": now_pkt(),
+                "timeframe": "5M"
+            }
+
+    tf_summary = {
+        "1d": summarize_tf(d1d),
+        "4h": summarize_tf(d4h),
+        "1h": summarize_tf(d1h),
+        "15m": summarize_tf(d15),
+    }
 
     with lock:
         state.setdefault("market", {})[symbol] = {
             "symbol": symbol,
-            "price": analyses["15m"]["price"],
-            "timeframes": analyses,
+            "price": price,
+            "signal_5m": sig,
+            "setup_type": setup_type,
+            "timeframes": tf_summary,
             "signal": signal,
             "updated_at": now_pkt()
         }
@@ -792,8 +559,7 @@ def scan_symbol(symbol):
 
 
 def scan_once():
-    """Run one complete scan, update paper trades, and export dashboard JSON."""
-    add_log("Market scan started")
+    add_log("v2 market scan started (BTCUSDT, ETHUSDT)")
     found_signals = []
 
     for symbol in SYMBOLS:
@@ -804,13 +570,9 @@ def scan_once():
         except Exception as exc:
             logger.warning("Scan failed for %s: %s", symbol, exc)
             add_log(f"Scan failed for {symbol}: {exc}", "ERROR")
-
         time.sleep(0.15)
 
-    found_signals.sort(
-        key=lambda item: item["score"],
-        reverse=True
-    )
+    found_signals.sort(key=lambda item: item["score"], reverse=True)
 
     with lock:
         state["signals"] = found_signals
@@ -828,22 +590,12 @@ def scan_once():
 
     update_paper_trades()
 
-    add_log(
-        f"Scan completed. Signals: {len(found_signals)}; "
-        f"new paper trades: {created}"
-    )
+    add_log(f"Scan completed. Signals: {len(found_signals)}; new paper trades: {created}")
     save_all()
     save_dashboard_json()
 
-    logger.info(
-        "Scan completed: %s signals, %s new paper trades",
-        len(found_signals),
-        created
-    )
-
 
 def scanner_loop():
-    """Continuous scanning for a persistent server."""
     while True:
         try:
             scan_once()
@@ -858,7 +610,6 @@ def scanner_loop():
                 save_dashboard_json()
             except Exception:
                 logger.exception("Dashboard export failed")
-
         time.sleep(max(10, SCAN_SECONDS))
 
 
@@ -880,6 +631,7 @@ def api_status():
             "scan_count": state["scan_count"],
             "server_time_pkt": now_pkt(),
             "symbols_count": len(SYMBOLS),
+            "symbols": SYMBOLS,
             "timeframes": TIMEFRAMES
         })
 
@@ -930,20 +682,15 @@ load_saved_data()
 
 
 def start_background_scanner():
-    thread = threading.Thread(
-        target=scanner_loop,
-        daemon=True,
-        name="market-scanner"
-    )
+    thread = threading.Thread(target=scanner_loop, daemon=True, name="market-scanner")
     thread.start()
 
 
 if __name__ == "__main__":
     if os.environ.get("RUN_ONCE", "0") == "1":
-        logger.info("RUN_ONCE enabled; starting one market scan")
+        logger.info("RUN_ONCE enabled; starting one v2 market scan")
         try:
             scan_once()
-            logger.info("One-time scan completed successfully")
         except Exception as exc:
             logger.exception("One-time scan failed")
             with lock:
@@ -958,9 +705,4 @@ if __name__ == "__main__":
             raise
     else:
         start_background_scanner()
-        app.run(
-            host="0.0.0.0",
-            port=PORT,
-            debug=False,
-            use_reloader=False
-)
+        app.run(host="0.0.0.0", port=PORT, debug=False, use_reloader=False)
