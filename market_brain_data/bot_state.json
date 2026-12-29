@@ -1,208 +1,100 @@
 {
   "app": "MARKET BRAIN AI",
   "status": "RUNNING",
-  "last_scan": "2026-12-29T07:30:36+05:00",
+  "last_scan": "2026-12-29T07:48:36+05:00",
   "last_error": null,
   "market": {
     "BTCUSDT": {
       "symbol": "BTCUSDT",
-      "price": 49012.34,
+      "price": 49006.16,
+      "signal_5m": "NONE",
+      "setup_type": "NONE",
       "timeframes": {
         "1d": {
           "bias": "BEARISH",
           "price": 49024.35,
-          "ema20": 48807.3284360976,
-          "ema50": 55006.02644883515,
-          "ema200": 67211.93091965943,
-          "rsi": 46.8027571868514,
-          "atr": 2587.897181580807,
-          "volume_ratio": 0.7916801243965268,
+          "ema20": 48807.75881826188,
+          "ema50": 55235.94142980112,
           "support": 42507.0,
           "resistance": 51100.24,
-          "bullish_bos": false,
-          "bearish_bos": false,
-          "sweep_low": false,
-          "sweep_high": false,
-          "bullish_fvg": false,
-          "bearish_fvg": false,
-          "body_ratio": 0.14600379377707207,
-          "bullish_candle": false,
-          "bearish_candle": true,
-          "previous_close": 49282.2,
-          "reason": "BEARISH"
+          "close_time": "2026-12-28 23:59:59.999000+00:00"
         },
         "4h": {
-          "bias": "NEUTRAL",
+          "bias": "BULLISH",
           "price": 49024.35,
-          "ema20": 48916.36629179657,
-          "ema50": 48279.06355165594,
-          "ema200": 50473.742699659444,
-          "rsi": 52.36527651665453,
-          "atr": 797.2496118256937,
-          "volume_ratio": 1.764739742099335,
+          "ema20": 48916.39686541382,
+          "ema50": 48264.36177290195,
           "support": 47676.34,
-          "resistance": 50435.0,
-          "bullish_bos": false,
-          "bearish_bos": false,
-          "sweep_low": false,
-          "sweep_high": false,
-          "bullish_fvg": false,
-          "bearish_fvg": false,
-          "body_ratio": 0.615363754442553,
-          "bullish_candle": true,
-          "bearish_candle": false,
-          "previous_close": 48593.23,
-          "reason": "NEUTRAL"
+          "resistance": 50419.29,
+          "close_time": "2026-12-28 23:59:59.999000+00:00"
         },
         "1h": {
-          "bias": "NEUTRAL",
+          "bias": "BEARISH",
           "price": 48968.74,
-          "ema20": 48736.81569017373,
-          "ema50": 48915.69260709153,
-          "ema200": 48234.59650162371,
-          "rsi": 55.69421909301251,
-          "atr": 367.3473323695339,
-          "volume_ratio": 1.187011961891994,
+          "ema20": 48736.815682368375,
+          "ema50": 48915.011163035706,
           "support": 47676.34,
-          "resistance": 49181.06,
-          "bullish_bos": false,
-          "bearish_bos": false,
-          "sweep_low": false,
-          "sweep_high": true,
-          "bullish_fvg": false,
-          "bearish_fvg": false,
-          "body_ratio": 0.055926229689881125,
-          "bullish_candle": true,
-          "bearish_candle": false,
-          "previous_close": 48943.51,
-          "reason": "NEUTRAL"
+          "resistance": 49288.0,
+          "close_time": "2026-12-29 01:59:59.999000+00:00"
         },
         "15m": {
-          "bias": "NEUTRAL",
-          "price": 49012.34,
-          "ema20": 48890.16850191616,
-          "ema50": 48755.68396725043,
-          "ema200": 48930.23096650128,
-          "rsi": 56.06933372787021,
-          "atr": 200.98542877460153,
-          "volume_ratio": 0.4140171798481542,
+          "bias": "BULLISH",
+          "price": 49006.16,
+          "ema20": 48901.1861815591,
+          "ema50": 48749.582880913404,
           "support": 48480.45,
           "resistance": 49288.0,
-          "bullish_bos": false,
-          "bearish_bos": false,
-          "sweep_low": false,
-          "sweep_high": false,
-          "bullish_fvg": false,
-          "bearish_fvg": false,
-          "body_ratio": 0.9132786775082161,
-          "bullish_candle": true,
-          "bearish_candle": false,
-          "previous_close": 48740.52,
-          "reason": "NEUTRAL"
+          "close_time": "2026-12-29 02:44:59.999000+00:00"
         }
       },
       "signal": null,
-      "updated_at": "2026-12-29T07:30:25+05:00"
+      "updated_at": "2026-12-29T07:48:35+05:00"
     },
     "ETHUSDT": {
       "symbol": "ETHUSDT",
-      "price": 1575.49,
+      "price": 1575.4,
+      "signal_5m": "NONE",
+      "setup_type": "NONE",
       "timeframes": {
         "1d": {
           "bias": "BEARISH",
           "price": 1574.69,
-          "ema20": 1539.5238367409092,
-          "ema50": 1673.0879862274799,
-          "ema200": 2008.5727044637792,
-          "rsi": 51.821503647124345,
-          "atr": 88.07973121351307,
-          "volume_ratio": 0.7949767468612836,
+          "ema20": 1539.5382907955404,
+          "ema50": 1681.7353414426946,
           "support": 1304.55,
           "resistance": 1625.73,
-          "bullish_bos": false,
-          "bearish_bos": false,
-          "sweep_low": false,
-          "sweep_high": false,
-          "bullish_fvg": false,
-          "bearish_fvg": false,
-          "body_ratio": 0.06893219520051477,
-          "bullish_candle": false,
-          "bearish_candle": true,
-          "previous_close": 1578.97,
-          "reason": "BEARISH"
+          "close_time": "2026-12-28 23:59:59.999000+00:00"
         },
         "4h": {
-          "bias": "NEUTRAL",
+          "bias": "BULLISH",
           "price": 1574.69,
-          "ema20": 1564.324172675145,
-          "ema50": 1547.0025210109902,
-          "ema200": 1552.0391405310936,
-          "rsi": 53.572432112355344,
-          "atr": 27.6688216370475,
-          "volume_ratio": 1.2615334612663978,
+          "ema20": 1564.3249239124057,
+          "ema50": 1546.8524394451333,
           "support": 1521.8,
           "resistance": 1617.99,
-          "bullish_bos": false,
-          "bearish_bos": false,
-          "sweep_low": false,
-          "sweep_high": false,
-          "bullish_fvg": false,
-          "bearish_fvg": false,
-          "body_ratio": 0.8119658119658115,
-          "bullish_candle": true,
-          "bearish_candle": false,
-          "previous_close": 1549.99,
-          "reason": "NEUTRAL"
+          "close_time": "2026-12-28 23:59:59.999000+00:00"
         },
         "1h": {
-          "bias": "NEUTRAL",
+          "bias": "BEARISH",
           "price": 1572.66,
-          "ema20": 1557.2942130010892,
-          "ema50": 1563.132844006905,
-          "ema200": 1551.837499273506,
-          "rsi": 59.79084532230951,
-          "atr": 13.353552164079877,
-          "volume_ratio": 1.2353386985827552,
+          "ema20": 1557.2942125499467,
+          "ema50": 1563.1001520460559,
           "support": 1521.8,
-          "resistance": 1580.02,
-          "bullish_bos": false,
-          "bearish_bos": false,
-          "sweep_low": false,
-          "sweep_high": true,
-          "bullish_fvg": false,
-          "bearish_fvg": false,
-          "body_ratio": 0.18351648351649105,
-          "bullish_candle": true,
-          "bearish_candle": false,
-          "previous_close": 1569.31,
-          "reason": "NEUTRAL"
+          "resistance": 1585.51,
+          "close_time": "2026-12-29 01:59:59.999000+00:00"
         },
         "15m": {
-          "bias": "NEUTRAL",
-          "price": 1575.49,
-          "ema20": 1567.9829820233185,
-          "ema50": 1559.4680714939766,
-          "ema200": 1563.841315437926,
-          "rsi": 60.60678851024215,
-          "atr": 7.303566112951891,
-          "volume_ratio": 0.7886233013476547,
+          "bias": "BULLISH",
+          "price": 1575.4,
+          "ema20": 1568.6886551228463,
+          "ema50": 1559.6793742020134,
           "support": 1552.59,
           "resistance": 1585.51,
-          "bullish_bos": false,
-          "bearish_bos": false,
-          "sweep_low": false,
-          "sweep_high": false,
-          "bullish_fvg": false,
-          "bearish_fvg": false,
-          "body_ratio": 0.8885448916408516,
-          "bullish_candle": true,
-          "bearish_candle": false,
-          "previous_close": 1566.88,
-          "reason": "NEUTRAL"
+          "close_time": "2026-12-29 02:44:59.999000+00:00"
         }
       },
       "signal": null,
-      "updated_at": "2026-12-29T07:30:26+05:00"
+      "updated_at": "2026-12-29T07:48:36+05:00"
     },
     "BNBUSDT": {
       "symbol": "BNBUSDT",
@@ -2008,6 +1900,56 @@
   "signals": [],
   "logs": [
     {
+      "time": "2026-12-29T07:48:38+05:00",
+      "level": "INFO",
+      "message": "Scan completed. Signals: 0; new paper trades: 0"
+    },
+    {
+      "time": "2026-12-29T07:48:38+05:00",
+      "level": "INFO",
+      "message": "TRADE CLOSED: BNBUSDT WIN PnL 8.9422%"
+    },
+    {
+      "time": "2026-12-29T07:48:38+05:00",
+      "level": "INFO",
+      "message": "TRADE CLOSED: SOLUSDT WIN PnL 6.1189%"
+    },
+    {
+      "time": "2026-12-29T07:48:37+05:00",
+      "level": "INFO",
+      "message": "TRADE CLOSED: XRPUSDT WIN PnL 10.7587%"
+    },
+    {
+      "time": "2026-12-29T07:48:37+05:00",
+      "level": "INFO",
+      "message": "TRADE CLOSED: BTCUSDT WIN PnL 3.3092%"
+    },
+    {
+      "time": "2026-12-29T07:48:37+05:00",
+      "level": "INFO",
+      "message": "TRADE CLOSED: ETHUSDT LOSS PnL -11.1939%"
+    },
+    {
+      "time": "2026-12-29T07:48:37+05:00",
+      "level": "INFO",
+      "message": "TRADE CLOSED: AVAXUSDT LOSS PnL -3.2709%"
+    },
+    {
+      "time": "2026-12-29T07:48:37+05:00",
+      "level": "INFO",
+      "message": "TRADE CLOSED: ADAUSDT WIN PnL 0.72%"
+    },
+    {
+      "time": "2026-12-29T07:48:37+05:00",
+      "level": "INFO",
+      "message": "TRADE CLOSED: DOTUSDT WIN PnL 3.3645%"
+    },
+    {
+      "time": "2026-12-29T07:48:34+05:00",
+      "level": "INFO",
+      "message": "v2 market scan started (BTCUSDT, ETHUSDT)"
+    },
+    {
       "time": "2026-12-29T07:30:37+05:00",
       "level": "INFO",
       "message": "Scan completed. Signals: 0; new paper trades: 0"
@@ -2456,59 +2398,9 @@
       "time": "2026-12-19T20:48:13+05:00",
       "level": "INFO",
       "message": "Market scan started"
-    },
-    {
-      "time": "2026-12-19T15:57:33+05:00",
-      "level": "INFO",
-      "message": "Scan completed. Signals: 0; new paper trades: 0"
-    },
-    {
-      "time": "2026-12-19T15:57:15+05:00",
-      "level": "INFO",
-      "message": "Market scan started"
-    },
-    {
-      "time": "2026-12-19T10:21:53+05:00",
-      "level": "INFO",
-      "message": "Scan completed. Signals: 0; new paper trades: 0"
-    },
-    {
-      "time": "2026-12-19T10:21:37+05:00",
-      "level": "INFO",
-      "message": "Market scan started"
-    },
-    {
-      "time": "2026-12-19T05:12:16+05:00",
-      "level": "INFO",
-      "message": "Scan completed. Signals: 0; new paper trades: 0"
-    },
-    {
-      "time": "2026-12-19T05:12:03+05:00",
-      "level": "INFO",
-      "message": "Market scan started"
-    },
-    {
-      "time": "2026-12-19T01:51:04+05:00",
-      "level": "INFO",
-      "message": "Scan completed. Signals: 0; new paper trades: 0"
-    },
-    {
-      "time": "2026-12-19T01:50:50+05:00",
-      "level": "INFO",
-      "message": "Market scan started"
-    },
-    {
-      "time": "2026-12-18T21:39:57+05:00",
-      "level": "INFO",
-      "message": "Scan completed. Signals: 0; new paper trades: 0"
-    },
-    {
-      "time": "2026-12-18T21:39:41+05:00",
-      "level": "INFO",
-      "message": "Market scan started"
     }
   ],
-  "scan_count": 292,
+  "scan_count": 293,
   "open_trades": [
     {
       "trade_id": "f114aa61-3dda-40b5-a34d-4f56e56add15",
