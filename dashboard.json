@@ -1,14 +1,14 @@
 {
   "app": "MARKET BRAIN AI",
   "status": "RUNNING",
-  "last_scan": "2027-01-01T07:00:36+05:00",
-  "server_time_pkt": "2027-01-01T07:00:36+05:00",
+  "last_scan": "2027-01-01T14:49:51+05:00",
+  "server_time_pkt": "2027-01-01T14:49:51+05:00",
   "symbols_count": 2,
   "signals": [],
   "market": {
     "BTCUSDT": {
       "symbol": "BTCUSDT",
-      "price": 49181.27,
+      "price": 49518.47,
       "signal_5m": "NONE",
       "setup_type": "NONE",
       "timeframes": {
@@ -23,38 +23,38 @@
         },
         "4h": {
           "bias": "BULLISH",
-          "price": 49382.95,
-          "ema20": 49379.969855584364,
-          "ema50": 48739.50086528158,
+          "price": 49422.96,
+          "ema20": 49370.63409444603,
+          "ema50": 48769.857694659346,
           "support": 47703.3,
           "resistance": 51691.63,
-          "close_time": "2026-12-31 23:59:59.999000+00:00"
+          "close_time": "2027-01-01 07:59:59.999000+00:00"
         },
         "1h": {
-          "bias": "BULLISH",
-          "price": 49181.27,
-          "ema20": 49720.11728802278,
-          "ema50": 49590.904445939836,
+          "bias": "BEARISH",
+          "price": 49392.58,
+          "ema20": 49512.73893838556,
+          "ema50": 49519.86951457289,
           "support": 48874.01,
-          "resistance": 51440.97,
-          "close_time": "2027-01-01 01:59:59.999000+00:00"
+          "resistance": 51234.56,
+          "close_time": "2027-01-01 08:59:59.999000+00:00"
         },
         "15m": {
           "bias": "BEARISH",
-          "price": 49181.27,
-          "ema20": 49333.200283820464,
-          "ema50": 49640.10367710775,
-          "support": 49080.65,
-          "resistance": 49728.99,
-          "close_time": "2027-01-01 01:59:59.999000+00:00"
+          "price": 49518.47,
+          "ema20": 49381.44193659523,
+          "ema50": 49423.58817028161,
+          "support": 49116.17,
+          "resistance": 49574.62,
+          "close_time": "2027-01-01 09:44:59.999000+00:00"
         }
       },
       "signal": null,
-      "updated_at": "2027-01-01T07:00:35+05:00"
+      "updated_at": "2027-01-01T14:49:50+05:00"
     },
     "ETHUSDT": {
       "symbol": "ETHUSDT",
-      "price": 1588.37,
+      "price": 1609.45,
       "signal_5m": "NONE",
       "setup_type": "NONE",
       "timeframes": {
@@ -69,34 +69,34 @@
         },
         "4h": {
           "bias": "BULLISH",
-          "price": 1599.62,
-          "ema20": 1588.9426904031413,
-          "ema50": 1565.8632918549451,
+          "price": 1600.36,
+          "ema20": 1590.3871109978359,
+          "ema50": 1568.148975436597,
           "support": 1524.3,
           "resistance": 1659.9,
-          "close_time": "2026-12-31 23:59:59.999000+00:00"
+          "close_time": "2027-01-01 07:59:59.999000+00:00"
         },
         "1h": {
           "bias": "BULLISH",
-          "price": 1588.37,
-          "ema20": 1603.9954818054493,
-          "ema50": 1596.9344727216742,
+          "price": 1601.36,
+          "ema20": 1600.5975288471743,
+          "ema50": 1596.9006138825932,
           "support": 1577.42,
-          "resistance": 1656.15,
-          "close_time": "2027-01-01 01:59:59.999000+00:00"
+          "resistance": 1652.16,
+          "close_time": "2027-01-01 08:59:59.999000+00:00"
         },
         "15m": {
-          "bias": "BEARISH",
-          "price": 1588.37,
-          "ema20": 1595.4301405804795,
-          "ema50": 1602.820204606911,
-          "support": 1585.84,
-          "resistance": 1611.15,
-          "close_time": "2027-01-01 01:59:59.999000+00:00"
+          "bias": "BULLISH",
+          "price": 1609.45,
+          "ema20": 1601.1341518051952,
+          "ema50": 1599.9719964988992,
+          "support": 1588.4,
+          "resistance": 1611.34,
+          "close_time": "2027-01-01 09:44:59.999000+00:00"
         }
       },
       "signal": null,
-      "updated_at": "2027-01-01T07:00:36+05:00"
+      "updated_at": "2027-01-01T14:49:51+05:00"
     },
     "BNBUSDT": {
       "symbol": "BNBUSDT",
@@ -3186,6 +3186,16 @@
   },
   "logs": [
     {
+      "time": "2027-01-01T14:49:51+05:00",
+      "level": "INFO",
+      "message": "Scan completed. Signals: 0; new paper trades: 0"
+    },
+    {
+      "time": "2027-01-01T14:49:49+05:00",
+      "level": "INFO",
+      "message": "v2 market scan started (BTCUSDT, ETHUSDT)"
+    },
+    {
       "time": "2027-01-01T07:00:36+05:00",
       "level": "INFO",
       "message": "Scan completed. Signals: 0; new paper trades: 0"
@@ -3422,16 +3432,6 @@
     },
     {
       "time": "2026-12-27T14:28:54+05:00",
-      "level": "INFO",
-      "message": "Market scan started"
-    },
-    {
-      "time": "2026-12-27T07:37:13+05:00",
-      "level": "INFO",
-      "message": "Scan completed. Signals: 0; new paper trades: 0"
-    },
-    {
-      "time": "2026-12-27T07:37:00+05:00",
       "level": "INFO",
       "message": "Market scan started"
     }
